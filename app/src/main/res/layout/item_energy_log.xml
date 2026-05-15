@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/item_spacing"
+    app:cardBackgroundColor="@color/solar_card_bg"
+    app:cardCornerRadius="@dimen/card_corner_radius"
+    app:cardElevation="2dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/card_padding">
+
+        <!-- Row 1: Date + Weather + Grid Export chip -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvLogDate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/solar_white"
+                android:textSize="@dimen/text_body"
+                android:textStyle="bold"
+                tools:text="14 Jul 2025" />
+
+            <TextView
+                android:id="@+id/tvWeatherEmoji"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                tools:text="☀" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipGridExport"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/item_spacing"
+                android:text="@string/grid_export_label"
+                android:textColor="@color/solar_black"
+                android:textSize="10sp"
+                android:visibility="gone"
+                app:chipBackgroundColor="@color/solar_green"
+                app:chipMinHeight="24dp" />
+        </LinearLayout>
+
+        <!-- Row 2: Generated | Consumed -->
+        <TextView
+            android:id="@+id/tvGenCon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/small_spacing"
+            android:textColor="@color/solar_yellow"
+            android:textSize="@dimen/text_small"
+            tools:text="5.2 kWh | 4.1 kWh" />
+
+        <!-- Row 3: Net -->
+        <TextView
+            android:id="@+id/tvNet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/small_spacing"
+            android:textSize="@dimen/text_small"
+            android:textStyle="bold"
+            tools:text="+1.1 kWh (Export)" />
+
+        <!-- Row 4: Savings -->
+        <TextView
+            android:id="@+id/tvSavingsAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/small_spacing"
+            android:textColor="@color/solar_yellow"
+            android:textSize="@dimen/text_small"
+            tools:text="₹41.60" />
+
+        <!-- Row 5: Independence progress bar -->
+        <ProgressBar
+            android:id="@+id/progressIndependence"
+            style="@android:style/Widget.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="@dimen/item_spacing"
+            android:max="100"
+            android:progressBackgroundTint="@color/solar_black"
+            android:progressTint="@color/solar_yellow"
+            tools:progress="75" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,36 @@
+<!-- FILE: res/drawable/ic_splash_sun.xml -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Sun circle -->
+    <path
+        android:fillColor="#FFD600"
+        android:pathData="M60,60m-24,0a24,24 0,1 1,48 0a24,24 0,1 1,-48 0" />
+    <!-- Rays -->
+    <path
+        android:fillColor="#FFD600"
+        android:pathData="M60,8L63,24L57,24Z" />
+    <path
+        android:fillColor="#FFD600"
+        android:pathData="M60,112L63,96L57,96Z" />
+    <path
+        android:fillColor="#FFD600"
+        android:pathData="M8,60L24,57L24,63Z" />
+    <path
+        android:fillColor="#FFD600"
+        android:pathData="M112,60L96,57L96,63Z" />
+    <path
+        android:fillColor="#FFD600"
+        android:pathData="M23.2,23.2L35.6,31.4L31.4,35.6Z" />
+    <path
+        android:fillColor="#FFD600"
+        android:pathData="M96.8,96.8L84.4,88.6L88.6,84.4Z" />
+    <path
+        android:fillColor="#FFD600"
+        android:pathData="M96.8,23.2L88.6,35.6L84.4,31.4Z" />
+    <path
+        android:fillColor="#FFD600"
+        android:pathData="M23.2,96.8L31.4,84.4L35.6,88.6Z" />
+</vector>

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/solar_black"
+    tools:context="com.example.surya_shakti.ui.savingsreport.SavingsReportFragment">
+
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/tvSavingsTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/savings_report_title"
+                android:textColor="@color/solar_yellow"
+                android:textSize="@dimen/text_title"
+                android:textStyle="bold" />
+
+            <!-- Summary Banner -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardSummary"
+                style="@style/SavingsBannerCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_spacing">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding">
+
+                    <TextView
+                        android:id="@+id/tvTotalSavings"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/solar_black"
+                        android:textSize="@dimen/text_savings"
+                        android:textStyle="bold"
+                        tools:text="30-Day Total Savings: ₹1248.00" />
+
+                    <TextView
+                        android:id="@+id/tvTotals"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/small_spacing"
+                        android:textColor="@color/solar_black"
+                        android:textSize="@dimen/text_small"
+                        tools:text="Total Generated: 156.0 kWh | Total Consumed: 123.0 kWh" />
+
+                    <TextView
+                        android:id="@+id/tvAvgIndependence"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/small_spacing"
+                        android:textColor="@color/solar_black"
+                        android:textSize="@dimen/text_small"
+                        tools:text="Average Daily Independence: 85%" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Bar Chart -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_spacing"
+                android:text="@string/chart_title"
+                android:textColor="@color/solar_white"
+                android:textSize="@dimen/text_body"
+                android:textStyle="bold" />
+
+            <com.example.surya_shakti.ui.savingsreport.SavingsBarChartView
+                android:id="@+id/barChartView"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginTop="@dimen/item_spacing" />
+
+            <!-- Daily Log List Header -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_spacing"
+                android:text="@string/daily_log_header"
+                android:textColor="@color/solar_white"
+                android:textSize="@dimen/text_body"
+                android:textStyle="bold" />
+
+            <!-- Empty State -->
+            <LinearLayout
+                android:id="@+id/emptyStateContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/section_spacing"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="@dimen/section_spacing"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/empty_logs_message"
+                    android:textAlignment="center"
+                    android:textColor="@color/solar_white"
+                    android:textSize="@dimen/text_body" />
+            </LinearLayout>
+
+            <!-- RecyclerView for daily logs -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvEnergyLogs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/item_spacing"
+                android:nestedScrollingEnabled="false" />
+
+            <!-- Spacer for FAB -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="80dp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Export FAB -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabExport"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/fab_margin"
+        android:contentDescription="@string/export_csv"
+        android:src="@drawable/ic_export"
+        app:backgroundTint="@color/solar_yellow"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:tint="@color/solar_black" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

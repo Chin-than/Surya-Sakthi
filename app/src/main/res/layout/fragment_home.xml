@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/solar_black"
+    tools:context="com.example.surya_shakti.ui.home.HomeFragment">
+
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
+
+            <!-- Header Section -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvAppTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/app_title"
+                    android:textColor="@color/solar_yellow"
+                    android:textSize="@dimen/text_title"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipWeather"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/weather_sunny"
+                    android:textColor="@color/solar_black"
+                    app:chipBackgroundColor="@color/solar_yellow"
+                    app:chipCornerRadius="@dimen/card_corner_radius" />
+            </LinearLayout>
+
+            <!-- Today's Date -->
+            <TextView
+                android:id="@+id/tvDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/small_spacing"
+                android:textColor="@color/solar_white"
+                android:textSize="@dimen/text_small"
+                tools:text="14 May 2026" />
+
+            <!-- MODIFIED: Empty State Container -->
+            <LinearLayout
+                android:id="@+id/emptyStateContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="80dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="☀"
+                    android:textSize="64sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_spacing"
+                    android:text="@string/empty_home_title"
+                    android:textColor="@color/solar_white"
+                    android:textSize="@dimen/text_heading"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/item_spacing"
+                    android:text="@string/empty_home_subtitle"
+                    android:textColor="@color/solar_grey"
+                    android:textSize="@dimen/text_body" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLogToday"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_spacing"
+                    android:text="@string/btn_log_today"
+                    android:textColor="@color/solar_yellow"
+                    app:strokeColor="@color/solar_yellow" />
+            </LinearLayout>
+
+            <!-- Data Container (hidden when no data) -->
+            <LinearLayout
+                android:id="@+id/dataContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Circular Energy View -->
+                <com.example.surya_shakti.ui.common.CircularEnergyView
+                    android:id="@+id/circularEnergyView"
+                    android:layout_width="@dimen/circular_view_size"
+                    android:layout_height="@dimen/circular_view_size"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/section_spacing" />
+
+                <!-- Stats Cards Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_spacing"
+                    android:orientation="horizontal"
+                    android:weightSum="3">
+
+                    <!-- Generated Card -->
+                    <com.google.android.material.card.MaterialCardView
+                        style="@style/StatCard"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/small_spacing"
+                        android:layout_weight="1">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="@dimen/card_inner_padding">
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:contentDescription="@string/label_generated"
+                                android:src="@drawable/ic_solar" />
+
+                            <TextView
+                                android:id="@+id/tvGenerated"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/small_spacing"
+                                android:textColor="@color/solar_yellow"
+                                android:textSize="@dimen/text_stat_value"
+                                android:textStyle="bold"
+                                tools:text="5.2 kWh" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/label_generated"
+                                android:textColor="@color/solar_white"
+                                android:textSize="@dimen/text_stat_label" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Consumed Card -->
+                    <com.google.android.material.card.MaterialCardView
+                        style="@style/StatCard"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/small_spacing"
+                        android:layout_marginEnd="@dimen/small_spacing"
+                        android:layout_weight="1">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="@dimen/card_inner_padding">
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:contentDescription="@string/label_consumed"
+                                android:src="@drawable/ic_lightning" />
+
+                            <TextView
+                                android:id="@+id/tvConsumed"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/small_spacing"
+                                android:textColor="@color/solar_yellow"
+                                android:textSize="@dimen/text_stat_value"
+                                android:textStyle="bold"
+                                tools:text="4.1 kWh" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/label_consumed"
+                                android:textColor="@color/solar_white"
+                                android:textSize="@dimen/text_stat_label" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Net Card -->
+                    <com.google.android.material.card.MaterialCardView
+                        style="@style/StatCard"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/small_spacing"
+                        android:layout_weight="1">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="@dimen/card_inner_padding">
+
+                            <TextView
+                                android:id="@+id/tvNetIcon"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="⚡"
+                                android:textSize="20sp" />
+
+                            <TextView
+                                android:id="@+id/tvNet"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/small_spacing"
+                                android:textColor="@color/solar_green"
+                                android:textSize="@dimen/text_stat_value"
+                                android:textStyle="bold"
+                                tools:text="+1.1 kWh" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/label_net"
+                                android:textColor="@color/solar_white"
+                                android:textSize="@dimen/text_stat_label" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+
+                <!-- Savings Banner -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardSavings"
+                    style="@style/SavingsBannerCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_spacing">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/card_padding">
+
+                        <TextView
+                            android:id="@+id/tvSavings"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/solar_black"
+                            android:textSize="@dimen/text_savings"
+                            android:textStyle="bold"
+                            tools:text="Today's Savings: ₹41.60" />
+
+                        <!-- MODIFIED: Export badge (animated blinking yellow) -->
+                        <TextView
+                            android:id="@+id/tvExportBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/small_spacing"
+                            android:background="@color/solar_yellow"
+                            android:paddingStart="8dp"
+                            android:paddingTop="2dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="2dp"
+                            android:text="@string/grid_export_badge"
+                            android:textColor="@color/solar_black"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/tvExport"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/small_spacing"
+                            android:textColor="@color/solar_green"
+                            android:textSize="@dimen/text_small"
+                            android:textStyle="bold"
+                            android:visibility="gone"
+                            tools:text="▲ +1.1 kWh exported" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Peak Sun Banner (conditional) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardPeakSun"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/section_spacing"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="@color/solar_yellow"
+                    app:cardCornerRadius="@dimen/card_corner_radius"
+                    app:cardElevation="@dimen/card_elevation">
+
+                    <TextView
+                        android:id="@+id/tvPeakSun"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="@dimen/card_padding"
+                        android:text="@string/peak_sun_message"
+                        android:textColor="@color/solar_black"
+                        android:textSize="@dimen/text_body"
+                        android:textStyle="bold" />
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- Spacer for FAB clearance -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="80dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- FAB: Log Today's Energy -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabLogEnergy"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/fab_margin"
+        android:text="@string/fab_log_today"
+        android:textColor="@color/solar_black"
+        app:backgroundTint="@color/solar_yellow"
+        app:icon="@drawable/ic_add_log"
+        app:iconTint="@color/solar_black"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

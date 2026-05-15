@@ -1,0 +1,4 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Night theme inherits from base — dark theme is already the default -->
+    <style name="Theme.Surya_Shakti" parent="Base.Theme.Surya_Shakti" />
+</resources>

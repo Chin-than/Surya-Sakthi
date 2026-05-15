@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Margins & Padding -->
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="section_spacing">20dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="card_inner_padding">12dp</dimen>
+    <dimen name="item_spacing">8dp</dimen>
+    <dimen name="small_spacing">4dp</dimen>
+
+    <!-- Cards -->
+    <dimen name="card_corner_radius">16dp</dimen>
+    <dimen name="card_elevation">4dp</dimen>
+
+    <!-- Circular View -->
+    <dimen name="circular_view_size">220dp</dimen>
+
+    <!-- Text -->
+    <dimen name="text_title">24sp</dimen>
+    <dimen name="text_heading">20sp</dimen>
+    <dimen name="text_body">16sp</dimen>
+    <dimen name="text_stat_value">22sp</dimen>
+    <dimen name="text_stat_label">12sp</dimen>
+    <dimen name="text_savings">18sp</dimen>
+    <dimen name="text_small">14sp</dimen>
+
+    <!-- FAB -->
+    <dimen name="fab_margin">16dp</dimen>
+</resources>

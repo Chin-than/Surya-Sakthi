@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/solar_black"
+    android:fillViewport="true"
+    tools:context="com.example.surya_shakti.ui.generationlog.GenerationLogFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/log_title"
+            android:textColor="@color/solar_yellow"
+            android:textSize="@dimen/text_title"
+            android:textStyle="bold" />
+
+        <!-- kWh Generated -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilGenerated"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/section_spacing"
+            app:boxStrokeColor="@color/solar_yellow"
+            app:hintTextColor="@color/solar_yellow">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etGenerated"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_generated_kwh"
+                android:inputType="numberDecimal"
+                android:textColor="@color/solar_white" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- kWh Consumed -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilConsumed"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/item_spacing"
+            app:boxStrokeColor="@color/solar_yellow"
+            app:hintTextColor="@color/solar_yellow">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etConsumed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_consumed_kwh"
+                android:inputType="numberDecimal"
+                android:textColor="@color/solar_white" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Battery Level -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/section_spacing"
+            android:text="@string/label_battery_level"
+            android:textColor="@color/solar_yellow"
+            android:textSize="@dimen/text_body"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvBatteryLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/small_spacing"
+            android:textColor="@color/solar_white"
+            android:textSize="@dimen/text_small"
+            tools:text="50%" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/sliderBattery"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stepSize="1"
+            android:valueFrom="0"
+            android:valueTo="100"
+            app:thumbColor="@color/solar_yellow"
+            app:trackColorActive="@color/solar_yellow"
+            app:trackColorInactive="@color/solar_grey" />
+
+        <!-- Weather Condition -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/item_spacing"
+            android:text="@string/label_weather_condition"
+            android:textColor="@color/solar_yellow"
+            android:textSize="@dimen/text_body"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/toggleWeather"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/item_spacing"
+            app:checkedButton="@id/btnSunny"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSunny"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/btn_sunny"
+                android:textColor="@color/solar_yellow" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPartlyCloudy"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/btn_partly_cloudy"
+                android:textColor="@color/solar_yellow" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCloudy"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/btn_cloudy"
+                android:textColor="@color/solar_yellow" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <!-- Simulate Generation Toggle -->
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchSimulate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/section_spacing"
+            android:text="@string/label_simulate"
+            android:textColor="@color/solar_white"
+            android:textSize="@dimen/text_body"
+            app:thumbTint="@color/solar_yellow"
+            app:trackTint="@color/solar_grey" />
+
+        <!-- Per Unit Rate -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPerUnitRate"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/section_spacing"
+            app:boxStrokeColor="@color/solar_yellow"
+            app:hintTextColor="@color/solar_yellow">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPerUnitRate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_per_unit_rate"
+                android:inputType="numberDecimal"
+                android:text="8.00"
+                android:textColor="@color/solar_white" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Save Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/section_spacing"
+            android:layout_marginBottom="@dimen/section_spacing"
+            android:backgroundTint="@color/solar_yellow"
+            android:text="@string/btn_save"
+            android:textColor="@color/solar_black"
+            android:textSize="@dimen/text_body"
+            android:textStyle="bold"
+            app:cornerRadius="@dimen/card_corner_radius" />
+
+    </LinearLayout>
+</ScrollView>

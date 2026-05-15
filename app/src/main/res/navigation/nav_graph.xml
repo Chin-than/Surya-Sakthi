@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.surya_shakti.ui.home.HomeFragment"
+        android:label="@string/nav_home"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_generationLog"
+            app:destination="@id/generationLogFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/generationLogFragment"
+        android:name="com.example.surya_shakti.ui.generationlog.GenerationLogFragment"
+        android:label="@string/nav_log"
+        tools:layout="@layout/fragment_generation_log" />
+
+    <fragment
+        android:id="@+id/savingsReportFragment"
+        android:name="com.example.surya_shakti.ui.savingsreport.SavingsReportFragment"
+        android:label="@string/nav_savings"
+        tools:layout="@layout/fragment_savings_report" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.surya_shakti.ui.settings.SettingsFragment"
+        android:label="@string/nav_settings" />
+
+</navigation>

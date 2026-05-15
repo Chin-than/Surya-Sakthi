@@ -1,0 +1,41 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme — dark Material3 with solar yellow -->
+    <style name="Base.Theme.Surya_Shakti" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/solar_yellow</item>
+        <item name="colorOnPrimary">@color/solar_black</item>
+        <item name="colorPrimaryContainer">@color/solar_yellow</item>
+        <item name="colorOnPrimaryContainer">@color/solar_black</item>
+        <item name="colorSecondary">@color/solar_green</item>
+        <item name="colorOnSecondary">@color/solar_black</item>
+        <item name="colorSurface">@color/solar_dark_surface</item>
+        <item name="colorOnSurface">@color/solar_white</item>
+        <item name="colorSurfaceVariant">@color/solar_grey</item>
+        <item name="colorOnSurfaceVariant">@color/solar_white</item>
+        <item name="colorError">@color/solar_red</item>
+        <item name="android:windowBackground">@color/solar_black</item>
+        <item name="android:statusBarColor">@color/solar_black</item>
+        <item name="android:navigationBarColor">@color/solar_dark_surface</item>
+    </style>
+
+    <style name="Theme.Surya_Shakti" parent="Base.Theme.Surya_Shakti" />
+
+    <!-- Card style for stat cards -->
+    <style name="StatCard" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/solar_card_bg</item>
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+    </style>
+
+    <!-- Savings banner card -->
+    <style name="SavingsBannerCard" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/solar_yellow</item>
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+    </style>
+
+    <!-- Splash screen theme -->
+    <style name="Theme.Surya_Shakti.Splash" parent="Theme.Surya_Shakti">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@color/solar_black</item>
+    </style>
+</resources>

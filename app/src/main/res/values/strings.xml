@@ -1,0 +1,94 @@
+<resources>
+    <!-- App -->
+    <string name="app_name">Surya-Shakti</string>
+    <string name="app_title">Surya-Shakti ☀</string>
+    <string name="tagline">Your Solar Energy Dashboard</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_log">Log</string>
+    <string name="nav_savings">Report</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home Screen -->
+    <string name="energy_independence">Energy Independence</string>
+    <string name="label_generated">Generated</string>
+    <string name="label_consumed">Consumed</string>
+    <string name="label_net">Net</string>
+    <string name="kwh_format">%.1f kWh</string>
+    <string name="savings_format">Today\'s Savings: ₹%.2f</string>
+    <string name="export_format">📤 Exporting %.1f kWh to grid</string>
+    <string name="peak_sun_message">🌞 High Sun: Ideal time for heavy appliances!</string>
+    <string name="fab_log_today">Log Today\'s Energy</string>
+    <string name="no_data_today">No data logged today</string>
+    <string name="score_format">%.0f%%</string>
+
+    <!-- Home Empty State -->
+    <string name="empty_home_title">No data for today yet</string>
+    <string name="empty_home_subtitle">Tap below to log your solar generation</string>
+    <string name="btn_log_today">Log Today\'s Energy</string>
+
+    <!-- Over-Generation / Grid Export -->
+    <string name="grid_export_badge">📤 EXPORTING TO GRID</string>
+    <string name="grid_export_label">GRID EXPORT</string>
+    <string name="export_net_format">▲ +%.1f kWh exported</string>
+
+    <!-- Weather -->
+    <string name="weather_sunny">☀ Sunny</string>
+    <string name="weather_partly_cloudy">🌤 Partly Cloudy</string>
+    <string name="weather_cloudy">☁ Cloudy</string>
+
+    <!-- Generation Log Screen -->
+    <string name="log_title">Log Today\'s Energy</string>
+    <string name="hint_generated_kwh">kWh Generated</string>
+    <string name="hint_consumed_kwh">kWh Consumed</string>
+    <string name="label_battery_level">Battery Level</string>
+    <string name="battery_format">%d%%</string>
+    <string name="label_weather_condition">Weather Condition</string>
+    <string name="label_simulate">Simulate Generation</string>
+    <string name="hint_per_unit_rate">Per Unit Rate (₹/kWh)</string>
+    <string name="btn_save">Save Entry</string>
+    <string name="btn_sunny">☀ Sunny</string>
+    <string name="btn_partly_cloudy">🌤 Partly</string>
+    <string name="btn_cloudy">☁ Cloudy</string>
+
+    <!-- Validation -->
+    <string name="error_required">This field is required</string>
+    <string name="error_positive">Value must be greater than 0</string>
+    <string name="error_battery_range">Battery must be 0–100</string>
+
+    <!-- Snackbar / Feedback -->
+    <string name="log_saved_success">Energy log saved successfully! ✅</string>
+
+    <!-- Savings Report -->
+    <string name="savings_report_title">Savings Report</string>
+    <string name="savings_coming_soon">📊 Detailed savings report coming soon…</string>
+    <string name="thirty_day_savings_format">30-Day Total Savings: ₹%.2f</string>
+    <string name="totals_format">Total Generated: %.1f kWh | Total Consumed: %.1f kWh</string>
+    <string name="avg_independence_format">Average Daily Independence: %.0f%%</string>
+    <string name="chart_title">30-Day Savings Chart</string>
+    <string name="daily_log_header">Daily Energy Logs</string>
+    <string name="empty_logs_message">No energy logs yet.\nStart logging from the Home screen ☀</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="share_report">Share Report</string>
+    <string name="export_failed">Export failed. No data available.</string>
+
+    <!-- Settings -->
+    <string name="pref_per_unit_rate_title">Per-Unit Rate (₹/kWh)</string>
+    <string name="pref_per_unit_rate_summary">Set the electricity rate for savings calculation</string>
+    <string name="pref_notifications_title">Peak Sun Notifications</string>
+    <string name="pref_notifications_summary">Get alerts during peak solar generation time</string>
+    <string name="pref_simulate_title">Simulate Mode</string>
+    <string name="pref_simulate_summary">Auto-fill generation based on weather when opening Log screen</string>
+    <string name="pref_reset_title">Reset All Data</string>
+    <string name="pref_reset_summary">Delete all energy logs from the database</string>
+    <string name="reset_data_title">Reset All Data?</string>
+    <string name="reset_data_message">This will permanently delete all energy logs. This action cannot be undone.</string>
+    <string name="reset_confirm">Reset</string>
+    <string name="cancel">Cancel</string>
+    <string name="data_cleared">All data cleared</string>
+
+    <!-- Notifications -->
+    <string name="notification_peak_sun_title">🌞 High Sun Alert!</string>
+    <string name="notification_peak_sun_body">Perfect time to run heavy appliances like pump, washing machine, or AC. You\'re generating peak solar power right now!</string>
+</resources>
